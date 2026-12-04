@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prueba API AulaFacil</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    button { margin: 0.25rem; padding: 0.4rem 0.8rem; cursor: pointer; }
+    pre { background: #111; color: #0f0; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h2>Prueba API AulaFacil (localhost:3000)</h2>
+
+  <div>
+    <button onclick="peticion('GET', '/api/cursos')">GET /api/cursos</button>
+    <button onclick="crearCurso()">POST /api/cursos (ejemplo)</button>
+    <button onclick="peticion('GET', '/api/matriculas')">GET /api/matriculas</button>
+    <button onclick="crearMatricula()">POST /api/matriculas (ejemplo)</button>
+  </div>
+
+  <pre id="salida">Aquí aparecerá la respuesta...</pre>
+
+  <script>
+    const BASE_URL = 'http://localhost:3000';
+    const salida = document.getElementById('salida');
+
+    async function peticion(method, ruta, body = null) {
+      try {
+        const opts = { method, headers: { 'Content-Type': 'application/json' } };
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch(`${BASE_URL}${ruta}`, opts);
+        const data = await res.json();
+        salida.textContent = `Status: ${res.status}\n\n` + JSON.stringify(data, null, 2);
+      } catch (err) {
+        salida.textContent = 'Error de conexión: ' + err.message;
+      }
+    }
+
+    function crearCurso() {
+      peticion('POST', '/api/cursos', {
+        docente_id: 2,
+        codigo: 'WEB-' + Math.floor(Math.random() * 900 + 100),
+        titulo: 'Curso de Prueba Web',
+        descripcion: 'Creado desde test-web.html',
+        estado: 'publicado',
+        cupo_maximo: 30
+      });
+    }
+
+    function crearMatricula() {
+      peticion('POST', '/api/matriculas', {
+        curso_id: 1,
+        estudiante_id: 6,
+        estado: 'activa'
+      });
+    }
+  </script>
+</body>
+</html>
