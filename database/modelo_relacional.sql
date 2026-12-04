@@ -1,9 +1,4 @@
--- =====================================================================
--- MODELO RELACIONAL: usuarios, roles, cursos, matrículas, archivos
--- Motor: PostgreSQL 13+
--- Contenido: 1) Esquema (migración inicial)  2) Seeds iniciales
--- Uso:  psql -U postgres -d tu_base -f modelo_relacional.sql
--- =====================================================================
+
 
 BEGIN;
 
@@ -160,9 +155,4 @@ INSERT INTO archivos (subido_por, curso_id, matricula_id, tipo, nombre_original,
 
 COMMIT;
 
--- ---------------------------------------------------------------------
--- 5. Consultas de verificación (opcional)
--- ---------------------------------------------------------------------
--- SELECT u.nombres, u.apellidos, r.nombre AS rol FROM usuarios u JOIN roles r ON r.id = u.rol_id;
--- SELECT c.codigo, c.titulo, COUNT(m.id) AS matriculados
---   FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id GROUP BY c.id;
+
